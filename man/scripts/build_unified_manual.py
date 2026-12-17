@@ -248,7 +248,7 @@ def add_intro(page: Path, text: str) -> None:
 
 
 def build(repository: Path, site: Path) -> None:
-    if repository.is_symlink() or not (repository / "docs" / "index.mdx").is_file():
+    if repository.is_symlink() or not (repository / "docs" / "docs" / "index.mdx").is_file():
         raise SystemExit("Initialize the official manual with git submodule update --init -- docs.")
     if site != PKB / "_build" / "unified" or site.parent.is_symlink():
         raise SystemExit("The unified output must be man/_build/unified.")
