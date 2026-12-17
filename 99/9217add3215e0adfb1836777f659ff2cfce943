@@ -1,0 +1,19 @@
+man/scripts/build_unified_manual.py
+  s_f65b4b771e3716::t_f01468db93a2d0 251
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "999217add3215e0adfb1836777f659ff2cfce943",
+  "prompts": {},
+  "sessions": {
+    "s_f65b4b771e3716": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a281a0-e4c6-7270-b3f6-09474abfe924",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Walter Fan <walter.fan@zoom.us>"
+    }
+  }
+}
