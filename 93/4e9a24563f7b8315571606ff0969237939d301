@@ -1,0 +1,432 @@
+lab/freeswitch/freeswitch.xml.template
+  s_d54e4cb8d10d82::t_8a2e16ae4722e8 1-34,36-37,40-88
+  s_d54e4cb8d10d82::t_de2d115e8ad869 35,38-39
+tool/examples/attended-transfer.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-55
+tool/src/fs_sip_test/__init__.py
+  s_c2a1a960545ddf::t_dce0ab45608ef0 1-3
+tool/examples/hold-resume.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-52
+lab/web-phone/phone.js
+  s_d54e4cb8d10d82::t_20ec57e6e23a64 11,14,33,50,56,64,88
+  s_d54e4cb8d10d82::t_de2d115e8ad869 55,57-60
+  s_d54e4cb8d10d82::t_8a2e16ae4722e8 1-10,12-13,15-32,34-49,51-54,61-63,65-87,89-105
+tool/tests/test_web.py
+  s_c2a1a960545ddf::t_b983c3cf760934 1-25,29-30,38-58,68-96,100-104,108-111,115-137
+  s_c2a1a960545ddf::t_002ae345459cbc 26-28,31-37,59-67,97-99,105-107,112-114
+tool/examples/echo-media.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-67
+lab/openresty/nginx.conf
+  s_d54e4cb8d10d82::t_8a2e16ae4722e8 1-83
+.gitmodules
+  s_42764d34ed729c::t_b52b2c4cfce061 1-3
+tool/scripts/test.sh
+  s_c2a1a960545ddf::t_316ec3e5353a7d 1-5
+tool/src/fs_sip_test/web.py
+  s_c2a1a960545ddf::t_1d709d980b2b44 52,162-165
+  s_c2a1a960545ddf::t_ee30cd6ece5099 45-47,78-84,108-109,112-120,172-174,180-186
+  s_c2a1a960545ddf::t_9f6df3cd5113f9 110-111
+  s_c2a1a960545ddf::t_2996b19636a5d4 1-44,48-51,53-77,85-107,121-161,166-171,175-179,187-231
+tool/examples/freeswitch/sip-lab.xml
+  s_c2a1a960545ddf::t_8511e7900e161f 1-21
+lab/.gitignore
+  s_d54e4cb8d10d82::t_8a2e16ae4722e8 1-2
+openspec/changes/add-pjsip-freeswitch-test-phone/specs/sip-test-data-protection/spec.md
+  s_c2a1a960545ddf::t_4cf17c5a1a0f46 1-50
+tool/docs/ADVANCED.md
+  s_c2a1a960545ddf::t_16d8f91e5a3501 1-46,48-81
+  s_c2a1a960545ddf::t_cd31f0fc4c4b58 47
+tool/examples/bridge-send.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-50
+tool/examples/answer.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-45
+lab/freeswitch/start.sh
+  s_d54e4cb8d10d82::t_8a2e16ae4722e8 1-28
+tool/scripts/build.sh
+  s_c2a1a960545ddf::t_16d8f91e5a3501 1-5
+lab/.env.example
+  s_d54e4cb8d10d82::t_8a2e16ae4722e8 1-12
+man/_static/official-sidebar.js
+  s_42764d34ed729c::t_02c34e70ddb884 1-7
+lab/web-phone/Dockerfile
+  s_d54e4cb8d10d82::t_8a2e16ae4722e8 1-8
+tool/src/fs_sip_test/static/app.js
+  s_c2a1a960545ddf::t_76c440bb5666e8 1-75,77-104,106-163,167-257
+  s_c2a1a960545ddf::t_e79c9d44184cc3 76,105,164-166
+tool/README.md
+  s_c2a1a960545ddf::t_16d8f91e5a3501 1-229
+tool/src/fs_sip_test/process.py
+  s_c2a1a960545ddf::t_be337c5592fcb2 1-6,8,10-15,26-30,32-35,37-44,47-61,63-89,93-107,118-128,132-154,158-167,176-194,204,216-223,226-234,246-259,264-269,271-290,292-295,299-300,302,307,309-311,314,323-339,341-361,363,372,374-375
+  s_c2a1a960545ddf::t_48f79402ff1102 31,36,108-117,213,241,303-306
+  s_c2a1a960545ddf::t_72ff9e47b733f1 224-225,260-263,296-298,301,312-313
+  s_c2a1a960545ddf::t_e277b610ca7678 7,9,195-199,201-203,215,270,291,308,340,362,373
+  s_c2a1a960545ddf::t_91e0b42dc8c76a 62
+  s_c2a1a960545ddf::t_0207aec921b93d 200
+  s_c2a1a960545ddf::t_9f6df3cd5113f9 45-46
+  s_c2a1a960545ddf::t_ee30cd6ece5099 16-25,90-92,129-131,155-157,168-175,205-212,214,235-240,242-245,315-322,364-371,376-382
+tool/tests/test_process.py
+  s_c2a1a960545ddf::t_002ae345459cbc 42-44
+  s_c2a1a960545ddf::t_72ff9e47b733f1 33-40,83-102
+  s_c2a1a960545ddf::t_e7ec173951ad35 115-119,121-133
+  s_c2a1a960545ddf::t_30b744cbd8004e 1,110-111
+  s_c2a1a960545ddf::t_b983c3cf760934 2-3,7-8,11-32,41,45-82
+  s_c2a1a960545ddf::t_0478dad2440836 4-6,9-10,108-109,112-114,120,134-160
+  s_c2a1a960545ddf::t_38b5d9a7929de1 103-107
+openspec/changes/add-pjsip-freeswitch-test-phone/specs/sip-test-scenarios/spec.md
+  s_c2a1a960545ddf::t_4cf17c5a1a0f46 1-54
+  s_c2a1a960545ddf::t_68bb080abb58e4 55-65
+tool/docs/LOGGING.md
+  s_c2a1a960545ddf::t_16d8f91e5a3501 1-43
+README.md
+  s_42764d34ed729c::t_489cabd854a0c4 24,31,33,73
+  s_42764d34ed729c::t_aced52913d3ca4 30,32,34,74
+  s_c2a1a960545ddf::t_08bbbb4bed942c 82-86
+openspec/changes/add-pjsip-freeswitch-test-phone/.openspec.yaml
+  s_c2a1a960545ddf::t_7d5391171678cb 1-2
+tool/examples/register.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-28
+lab/docker-compose.yml
+  s_d54e4cb8d10d82::t_8a2e16ae4722e8 1-87
+openspec/changes/add-pjsip-freeswitch-test-phone/design.md
+  s_c2a1a960545ddf::t_ca2ad0e2141b37 11,20,80,160,164
+  s_c2a1a960545ddf::t_41b86172611da7 1-10,12-19,21-26,28-33,35-40,42-79,81-159,161-163
+  s_c2a1a960545ddf::t_68bb080abb58e4 27,34,41,165-176
+tool/src/fs_sip_test/runner.py
+  s_c2a1a960545ddf::t_be337c5592fcb2 1-31,33,40,46,48-57,77-88,94-95,99,103-125
+  s_c2a1a960545ddf::t_ee30cd6ece5099 32,34,36-39,41-45,47,89-93,96-98,100-102
+  s_c2a1a960545ddf::t_e277b610ca7678 35
+  s_c2a1a960545ddf::t_921efc8ba69d05 58-76
+tool/tests/test_tls.py
+  s_c2a1a960545ddf::t_2a03f675cb0abf 16-22,80-83,98,105,110-131,148-151
+  s_c2a1a960545ddf::t_74b6a2a3138032 99-102,104,106-108,137-140,142
+  s_c2a1a960545ddf::t_d1e2387250b3fd 1-15,23-79,84-97,109,132-136,143-147,152-161
+  s_c2a1a960545ddf::t_eade7ee83672f8 103
+  s_c2a1a960545ddf::t_960e381803dc95 141
+openspec/changes/add-pjsip-freeswitch-test-phone/specs/sip-phone-session/spec.md
+  s_c2a1a960545ddf::t_517d5d957b523f 21,30-33
+  s_c2a1a960545ddf::t_4cf17c5a1a0f46 1-20,22-29,34,37-42,44-63
+  s_c2a1a960545ddf::t_68bb080abb58e4 35-36,43,64-77
+lab/web-phone/index.html
+  s_d54e4cb8d10d82::t_8a2e16ae4722e8 1-24
+AGENTS.md
+  s_42764d34ed729c::t_489cabd854a0c4 26,45
+  s_42764d34ed729c::t_aced52913d3ca4 27
+  s_42764d34ed729c::t_89cf0ed8613492 23-25
+  s_42764d34ed729c::t_60433ee385ca91 28-30
+  s_42764d34ed729c::t_122f9f77fcdd78 44
+  s_42764d34ed729c::t_6a0ced547aa8f2 46-48
+  s_42764d34ed729c::t_7e528200b1f2d7 1,3-9,11,13,15,17-22,31-35,39-41,49-59,62-68,82-84,86,89,91-115,119-123
+tool/docs/VALIDATION.md
+  s_c2a1a960545ddf::t_779886c78d5dd7 1-61
+tool/src/fs_sip_test/storage.py
+  s_c2a1a960545ddf::t_ee30cd6ece5099 106-113
+  s_c2a1a960545ddf::t_3c3212fb3d7309 1-105,114
+tool/tests/test_freeswitch.py
+  s_c2a1a960545ddf::t_9850cbb1504862 1-11,18-25,29-41
+  s_c2a1a960545ddf::t_cd31f0fc4c4b58 12-17,26-28
+tool/examples/call.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-42
+tutorial/site/CMakeLists.txt
+  s_c71fd84ba96432::t_7d86bf004783fd 115-118
+tool/tests/test_no_native.py
+  s_c2a1a960545ddf::t_da67fbc386d5ee 1-19,21-27,29-31
+  s_c2a1a960545ddf::t_5dc241706efde4 20
+  s_c2a1a960545ddf::t_2c33af4e7546b2 28
+openspec/changes/add-pjsip-freeswitch-test-phone/tasks.md
+  s_c2a1a960545ddf::t_68bb080abb58e4 52-54
+  s_c2a1a960545ddf::t_ab77fae50cd54f 5
+  s_c2a1a960545ddf::t_dde4650e3b588e 13-14
+  s_c2a1a960545ddf::t_c94423915f08d9 15,19-25,29-34,38-44,48,51,55-59
+  s_c2a1a960545ddf::t_8ac0cc1f828542 6-7
+  s_c2a1a960545ddf::t_9505eabad5d0dd 1-4,9-11,16-18,26-28,35-37,45-47,49-50
+  s_c2a1a960545ddf::t_62bcb6e737b427 8
+  s_c2a1a960545ddf::t_7f861f13f9b810 12
+tool/examples/profile.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-12
+tool/docs/DEPENDENCIES.md
+  s_c2a1a960545ddf::t_16d8f91e5a3501 1-13
+man/scripts/build_unified_manual.py
+  s_42764d34ed729c::t_2fe0f957b4f22c 15-16,71,93,105,128-149,152,159-165,168-169,174-176,198-199
+  s_42764d34ed729c::t_f4be932ecb1e52 69,74,91-92,94,106-107,178-186,190-191
+  s_42764d34ed729c::t_df9cdb5169859c 55-56
+  s_42764d34ed729c::t_9c3a022c5f91da 2-3,5-13,17,19,21-54,57-64,126-127,215-220,222-226,228,231-235,237-249,255-260,262-270,272-291,293-294
+  s_42764d34ed729c::t_56b22bba70fbd5 14,18,20,65-66,271
+  s_42764d34ed729c::t_36e7accb7e8046 1,4,67-68,70,72-73,75-90,95-104,108-125,150-151,153-158,166-167,170-173,177,187-189,192-197,200-214,227,229-230,250-254,261,292,295
+  s_42764d34ed729c::t_02c34e70ddb884 221
+  s_42764d34ed729c::t_56eb8217a509d5 236
+.gitignore
+  s_c2a1a960545ddf::t_08bbbb4bed942c 203-210
+  s_42764d34ed729c::t_2fe0f957b4f22c 224
+  s_42764d34ed729c::t_84816949b80434 225-226
+openspec/changes/add-pjsip-freeswitch-test-phone/proposal.md
+  s_c2a1a960545ddf::t_ca2ad0e2141b37 17-18,23
+  s_c2a1a960545ddf::t_eb5ccd9301338e 1-16,19-22,24-33,35-37
+  s_c2a1a960545ddf::t_68bb080abb58e4 34,38-39
+openspec/changes/add-pjsip-freeswitch-test-phone/specs/sip-phone-media/spec.md
+  s_c2a1a960545ddf::t_4cf17c5a1a0f46 1-55
+tool/scripts/build-pjsip.sh
+  s_c2a1a960545ddf::t_061120e573fd32 28-34,36-38,41
+  s_c2a1a960545ddf::t_316ec3e5353a7d 1-27,35,39-40,42-65
+tool/src/fs_sip_test/cli.py
+  s_c2a1a960545ddf::t_9850cbb1504862 200-206
+  s_c2a1a960545ddf::t_e79c9d44184cc3 212-216
+  s_c2a1a960545ddf::t_316ec3e5353a7d 1-39,47-125,127,133-134,141-143,145-165,167-168,188-190,198-199,207-211,217-256,263-282
+  s_c2a1a960545ddf::t_1bc8efacbb8196 126,144
+  s_c2a1a960545ddf::t_ee30cd6ece5099 40-46,128-132,135-140,191-197,257-262
+  s_c2a1a960545ddf::t_2a03f675cb0abf 173-175,177-181
+  s_c2a1a960545ddf::t_48f79402ff1102 166,169-172,176,182-187
+tool/scripts/start-console.sh
+  s_c2a1a960545ddf::t_316ec3e5353a7d 1-4
+man/Makefile
+  s_42764d34ed729c::t_1fa56779c4fa76 19,28,65
+  s_42764d34ed729c::t_489cabd854a0c4 16-17,66
+  s_42764d34ed729c::t_c7deb23cab684d 67
+man/conf.py
+  s_42764d34ed729c::t_56b22bba70fbd5 162-163
+  s_42764d34ed729c::t_9fc23d298b1cba 321-324,326-333,339-349,357-362,366
+  s_42764d34ed729c::t_0661dee3942ba9 325
+  s_42764d34ed729c::t_02c34e70ddb884 319-320,354,367-368
+  s_42764d34ed729c::t_b3c34650833b3d 334-338,350-353,355-356
+  s_42764d34ed729c::t_2fe0f957b4f22c 164
+tool/examples/dtmf-send.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-47
+tool/src/fs_sip_test/static/index.html
+  s_c2a1a960545ddf::t_e4f183a0240392 1-98
+tool/tests/test_advanced.py
+  s_c2a1a960545ddf::t_6a00db3d3f0a33 1-29,36-64
+  s_c2a1a960545ddf::t_2a03f675cb0abf 30-35
+  s_c2a1a960545ddf::t_0478dad2440836 65-83
+tool/tests/test_browser.py
+  s_c2a1a960545ddf::t_74b6a2a3138032 27-29
+  s_c2a1a960545ddf::t_6a00db3d3f0a33 1-6,10-18,21-26,30-43
+  s_c2a1a960545ddf::t_2a03f675cb0abf 7-9,19-20
+tool/tests/test_contracts.py
+  s_c2a1a960545ddf::t_8511e7900e161f 1-9,19-22,26-41,46-126
+  s_c2a1a960545ddf::t_002ae345459cbc 10-18,23-25,42-45
+tool/examples/bridge-receive.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-57
+tool/scripts/bootstrap.sh
+  s_c2a1a960545ddf::t_316ec3e5353a7d 1-7
+tool/native-source.json
+  s_c2a1a960545ddf::t_316ec3e5353a7d 1-7
+tool/examples/conference-send.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-50
+tool/src/fs_sip_test/native.py
+  s_c2a1a960545ddf::t_e277b610ca7678 82
+  s_c2a1a960545ddf::t_9815b69335b1c5 98,125,338,515
+  s_c2a1a960545ddf::t_5b19f715aeb800 1-28,30-54,58-62,71-81,83-87,91-97,99-124,126-144,149-168,175-180,184-224,230-242,245-250,253-255,257-258,260-264,274-288,291-312,314-325,327-328,332-337,339-357,360-368,374-377,383-430,443-487,489-494,496-503,507-514,516-527
+  s_c2a1a960545ddf::t_6fb1c9bd13f6b9 431-442
+  s_c2a1a960545ddf::t_e79c9d44184cc3 181-183
+  s_c2a1a960545ddf::t_9f6df3cd5113f9 259
+  s_c2a1a960545ddf::t_ee30cd6ece5099 55-57,63-70,88-90,145-148,169-174,225-229,251-252,378-382,504,506
+  s_c2a1a960545ddf::t_1d709d980b2b44 289-290
+  s_c2a1a960545ddf::t_2a03f675cb0abf 268-270,370-373
+  s_c2a1a960545ddf::t_206509968723b6 29,265-267,271-273,329-331,358-359,369,488
+  s_c2a1a960545ddf::t_1bc8efacbb8196 243-244,256,313,326,495,505
+tool/examples/conference-receive.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-58
+tool/tests/test_native.py
+  s_c2a1a960545ddf::t_cd31f0fc4c4b58 97-100
+  s_c2a1a960545ddf::t_e79c9d44184cc3 157-158,166-176
+  s_c2a1a960545ddf::t_2a03f675cb0abf 14-19,38-40,52-55,62-65,72-82,102-105,107-113,116-121,125-130,150-153
+  s_c2a1a960545ddf::t_91e0b42dc8c76a 4,46-48,56-61,155-156,177-187,189-208,211-218,221-226
+  s_c2a1a960545ddf::t_6b92857bc20cef 159-165
+  s_c2a1a960545ddf::t_662502033ec418 1-3,5-13,20-37,41-45,49-51,66-71,83-96,101,106,114-115,122-124,131-149,154
+  s_c2a1a960545ddf::t_6d60825533468f 188
+  s_c2a1a960545ddf::t_d6d1b158d7d33a 209-210
+  s_c2a1a960545ddf::t_86f1d6fe18a869 219-220
+lab/README.md
+  s_d54e4cb8d10d82::t_20ec57e6e23a64 120-121
+  s_d54e4cb8d10d82::t_8a2e16ae4722e8 1-119,122
+tool/src/fs_sip_test/models.py
+  s_c2a1a960545ddf::t_1bc8efacbb8196 61,137
+  s_c2a1a960545ddf::t_3c3212fb3d7309 1-43,47-60,62-94,96-103,106-113,124-136,138,146-148,167-168,186-187,196-213,221-281,295-332
+  s_c2a1a960545ddf::t_9815b69335b1c5 95
+  s_c2a1a960545ddf::t_72ff9e47b733f1 214-220
+  s_c2a1a960545ddf::t_ee30cd6ece5099 104-105,139-145,149-166,169-185,188-195,282-294
+  s_c2a1a960545ddf::t_002ae345459cbc 44-46
+  s_c2a1a960545ddf::t_206509968723b6 114-117,119-123
+  s_c2a1a960545ddf::t_2a03f675cb0abf 118
+tool/pyproject.toml
+  s_c2a1a960545ddf::t_dce0ab45608ef0 1-26,29-42
+  s_c2a1a960545ddf::t_4ede0dbe19f3d2 27-28
+Makefile
+  s_42764d34ed729c::t_489cabd854a0c4 4-6,19,42-44,116
+  s_42764d34ed729c::t_1fa56779c4fa76 18,39,56,60
+  s_327a083572b5ad::t_59895bdb801754 1,17,76
+  s_c2a1a960545ddf::t_08bbbb4bed942c 24-27,91-101
+  s_c2a1a960545ddf::t_e07a8dd42f5b5d 102-104
+  s_42764d34ed729c::t_48d1f3a4536388 12,29-32,105-114
+tool/examples/blind-transfer.json
+  s_c2a1a960545ddf::t_845ba394033d96 1-39
+lab/opensips/opensips.cfg
+  s_d54e4cb8d10d82::t_8a2e16ae4722e8 1-31,33-73
+  s_d54e4cb8d10d82::t_de2d115e8ad869 32
+tool/tests/test_runner.py
+  s_c2a1a960545ddf::t_8511e7900e161f 1-10,21-61,71-79
+  s_c2a1a960545ddf::t_002ae345459cbc 11-20,62-70
+  s_c2a1a960545ddf::t_0478dad2440836 80-88
+tool/.python-version
+  s_c2a1a960545ddf::t_dce0ab45608ef0 1
+tool/tests/conftest.py
+  s_c2a1a960545ddf::t_8511e7900e161f 1-17
+tool/src/fs_sip_test/static/app.css
+  s_c2a1a960545ddf::t_e4f183a0240392 1-5
+  s_c2a1a960545ddf::t_1a0cae88ced66b 6-7
+docs
+  s_42764d34ed729c::t_01dbf8c4a62377 1
+example/.gitignore
+  s_a0a4877238eb93::t_691c0ec8114cd6 1-3
+example/dialplan/00_voice_tutor.xml
+  s_cf8533ed0cc69f::t_f24e31a5adf3b3 1-12
+example/requirements.txt
+  s_a0a4877238eb93::t_6c818076ab512c 1
+CLAUDE.md
+  s_cadc12311176f3::t_1c66b0ca50ffd7 1-88
+agent/README.md
+  s_cadc12311176f3::t_73d5c61c271b73 1-177
+agent/bin/fs-agent
+  s_cadc12311176f3::t_3907d82bb9d097 1-12
+agent/fs_agent/__init__.py
+  s_cadc12311176f3::t_d09c8b5ebf5f00 1-10
+agent/fs_agent/cli.py
+  s_cadc12311176f3::t_036255c4b73826 1-316
+agent/fs_agent/configure.py
+  s_cadc12311176f3::t_f1474da3d241f9 1-94
+agent/fs_agent/deliver.py
+  s_cadc12311176f3::t_7e40004087866b 1-142
+agent/fs_agent/evidence.py
+  s_cadc12311176f3::t_ff99e0edf01b6d 1-186
+agent/fs_agent/execute.py
+  s_cadc12311176f3::t_0aada2ce0f3d03 1-90
+agent/fs_agent/gates.py
+  s_cadc12311176f3::t_985bfedc055f64 1-515
+agent/fs_agent/redact.py
+  s_cadc12311176f3::t_eb09d6fd705ad7 1-62
+agent/fs_agent/runs.py
+  s_cadc12311176f3::t_1d2dd81075ed71 1-301
+agent/fs_agent/select.py
+  s_cadc12311176f3::t_9cf4b6c57bb0bb 1-131
+agent/fs_agent/tui.py
+  s_cadc12311176f3::t_764773428e1653 1-558
+agent/fs_agent/view.py
+  s_cadc12311176f3::t_13980df1c56833 1-246
+agent/fs_agent/web.py
+  s_cadc12311176f3::t_56921203ecfd91 1-381
+agent/fs_agent/webui/app.css
+  s_cadc12311176f3::t_ba7411c7d6b907 1-89
+agent/fs_agent/webui/app.js
+  s_cadc12311176f3::t_cd2ce1cade2290 1-303
+agent/fs_agent/webui/index.html
+  s_cadc12311176f3::t_3a200b58ceff6f 1-104
+agent/tests/helpers.py
+  s_cadc12311176f3::t_1db64cea5fcfc2 1-146
+agent/tests/test_cli.py
+  s_cadc12311176f3::t_7ed187e05f69fd 1-41
+agent/tests/test_evidence.py
+  s_cadc12311176f3::t_7aa5923a5cd995 1-169
+agent/tests/test_gates.py
+  s_cadc12311176f3::t_b61a9f90d97d3e 1-382
+agent/tests/test_runs.py
+  s_cadc12311176f3::t_9523319753ff95 1-199
+agent/tests/test_sip_deliver.py
+  s_cadc12311176f3::t_47dfa830e82d08 1-265
+agent/tests/test_tui.py
+  s_cadc12311176f3::t_2a006c3d48bb29 1-284
+agent/tests/test_web.py
+  s_cadc12311176f3::t_5209d6934b16ec 1-180
+codebrowser/README.md
+  s_cadc12311176f3::t_834ce8ed39135e 1-27
+codebrowser/codebrowser.sh
+  s_cadc12311176f3::t_d8ef1e90be6811 1-82
+man/7.appendix/5.ai/01-ai-guide.md
+  s_cadc12311176f3::t_080aabc32d454e 141-154
+openspec/changes/add-freeswitch-auto-coding-agent/.openspec.yaml
+  s_cadc12311176f3::t_329a3ca56f52f7 1-2
+openspec/changes/add-freeswitch-auto-coding-agent/design.md
+  s_cadc12311176f3::t_25f991da3bf13d 1-111
+openspec/changes/add-freeswitch-auto-coding-agent/proposal.md
+  s_cadc12311176f3::t_05870382947bf1 1-34
+openspec/changes/add-freeswitch-auto-coding-agent/specs/fs-coding-safety-boundaries/spec.md
+  s_cadc12311176f3::t_c6dc39444f2225 1-53
+openspec/changes/add-freeswitch-auto-coding-agent/specs/fs-coding-task-workflow/spec.md
+  s_cadc12311176f3::t_dfda0a20ea7ead 1-57
+openspec/changes/add-freeswitch-auto-coding-agent/specs/fs-coding-verification-gates/spec.md
+  s_cadc12311176f3::t_983a68177a74f4 1-65
+openspec/changes/add-freeswitch-auto-coding-agent/tasks.md
+  s_cadc12311176f3::t_20f5832bbf8461 1-52
+tool/uv.lock
+  s_c2a1a960545ddf::t_1b8a42ba4ecd40 1-668
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "934e9a24563f7b8315571606ff0969237939d301",
+  "prompts": {},
+  "sessions": {
+    "s_327a083572b5ad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26982-2d87-7de3-a667-c16412581704",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Walter Fan <walter.fan@zoom.us>"
+    },
+    "s_42764d34ed729c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27259-26d9-78a1-a65a-7f7a46628f96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Walter Fan <walter.fan@zoom.us>"
+    },
+    "s_a0a4877238eb93": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1fe69-65f6-7eb0-926f-118aeebb7244",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Walter Fan <walter.fan@zoom.us>"
+    },
+    "s_c2a1a960545ddf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19287-b256-7bd2-9d98-aacd94aae22b",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Walter Fan <walter.fan@zoom.us>"
+    },
+    "s_c71fd84ba96432": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a274ad-d805-72c2-8e18-418255ff1f32",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Walter Fan <walter.fan@zoom.us>"
+    },
+    "s_cadc12311176f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d641b2a-b460-4166-809a-b081aaee3427",
+        "model": "unknown"
+      },
+      "human_author": "Walter Fan <walter.fan@zoom.us>"
+    },
+    "s_cf8533ed0cc69f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2108a-b13f-7e03-b479-a5109befa5e7",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Walter Fan <walter.fan@zoom.us>"
+    },
+    "s_d54e4cb8d10d82": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19ac6-1a71-7191-af85-e2f774b560fe",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Walter Fan <walter.fan@zoom.us>"
+    }
+  }
+}
