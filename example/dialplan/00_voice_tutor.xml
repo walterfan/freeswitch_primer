@@ -1,0 +1,12 @@
+<include>
+  <extension name="voice-tutor-7700">
+    <condition field="destination_number" expression="^7700$">
+      <action application="answer"/>
+      <action application="sched_hangup" data="+150 NORMAL_CLEARING"/>
+      <action application="set" data="record_rate=16000"/>
+      <action application="set" data="playback_terminators=none"/>
+      <action application="socket" data="127.0.0.1:9070"/>
+      <action application="hangup" data="NORMAL_CLEARING"/>
+    </condition>
+  </extension>
+</include>

@@ -112,6 +112,10 @@ if(BUILD_TESTS)
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/test/http_smoke.py"
                 "$<TARGET_FILE:freeswitch-tutorial-site>")
     set_tests_properties(tutorial-site-http-smoke PROPERTIES TIMEOUT 20)
+    if(NODE_EXECUTABLE AND NOT EXISTS "${NODE_EXECUTABLE}")
+        unset(NODE_EXECUTABLE CACHE)
+        unset(NODE_EXECUTABLE)
+    endif()
     find_program(NODE_EXECUTABLE node)
     if(NODE_EXECUTABLE)
         add_test(NAME tutorial-site-web-tests

@@ -68,9 +68,6 @@ instance/
 # Scrapy stuff:
 .scrapy
 
-# Sphinx documentation
-docs/_build/
-
 # PyBuilder
 .pybuilder/
 target/
@@ -203,6 +200,14 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# SIP Lab: local identities, tokens, private reports/recordings and native builds.
+/tool/.local/
+/tool/.native/
+/tool/media/*.wav
+/tool/*.local.json
+/tool/.env*
+/tool/dist/
+
 # Ruff stuff:
 .ruff_cache/
 
@@ -216,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Archived local manual and translation files
+/.local/official-manual-backup.*/

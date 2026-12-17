@@ -13,8 +13,10 @@ PKB_REPO_ROOT   ?= ..
 PKB_DOC_DIR     ?= .
 PKB_DOC_PATH    ?= $(CURDIR)/$(PKB_DOC_DIR)
 PKB_ARGS        ?=
+MANUAL_REPOSITORY ?= ../docs
+MANUAL_SITE     := $(abspath _build/unified)
 
-.PHONY: help Makefile clean deps install html html-en html-zh html-all gettext intl-update translate-zh compile-intl serve-watch pkb-check pkb-check-i18n pkb-check-links pkb-level1 pkb-review-status pkb-review-status-strict changelog-draft
+.PHONY: help Makefile clean deps install html html-en html-zh html-all html-unified gettext intl-update translate-zh compile-intl serve-watch pkb-check pkb-check-i18n pkb-check-links pkb-level1 pkb-review-status pkb-review-status-strict changelog-draft
 
 help:
 	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
@@ -23,6 +25,7 @@ help:
 	@echo "  deps               Install Python (Poetry) dependencies"
 	@echo "  install            Alias for deps"
 	@echo "  html               Build HTML into $(BUILDDIR)/html/"
+	@echo "  html-unified       Build both languages of the combined documentation site"
 	@echo "  gettext            Generate .pot catalogs"
 	@echo "  intl-update        Update zh_CN .po translation files"
 	@echo "  translate-zh       Apply dictionary translations to .po files"
@@ -58,6 +61,9 @@ html-zh:
 	@SPHINX_LANGUAGE=zh_CN $(SPHINXBUILD) -b html "$(SOURCEDIR)" "$(BUILDDIR)/site/zh" $(SPHINXOPTS) $(O)
 
 html-all: html-en html-zh
+
+html-unified:
+	$(PYTHON) "$(PKB_SCRIPT_DIR)/build_unified_manual.py" "$(abspath $(MANUAL_REPOSITORY))" "$(MANUAL_SITE)"
 
 gettext:
 	@mkdir -p "$(BUILDDIR)/gettext"

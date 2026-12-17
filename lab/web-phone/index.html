@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIP lab phone</title>
+  <script type="module" src="/phone.js"></script>
+</head>
+<body>
+  <h1>SIP lab phone</h1>
+  <p>Account: 1000@lab.invalid. Dial 9196 to hear your microphone echoed back.</p>
+  <form id="register">
+    <label>SIP password <input id="password" type="password" required minlength="32" maxlength="128" autocomplete="off"></label>
+    <button id="connect" type="submit">Register</button>
+  </form>
+  <p>
+    <button id="call" type="button" disabled>Call 9196</button>
+    <button id="hangup" type="button" disabled>Hang up</button>
+    <button id="disconnect" type="button" disabled>Disconnect</button>
+  </p>
+  <p id="status" role="status">Disconnected</p>
+  <audio id="remote-audio" autoplay></audio>
+</body>
+</html>

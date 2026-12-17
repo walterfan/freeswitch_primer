@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "schema_version": 1,
+    "server_host_env": "FS_SIP_HOST",
+    "username_env": "FS_SIP_USER_B",
+    "password_env": "FS_SIP_PASSWORD_B",
+    "transport": "udp",
+    "server_port": 5060,
+    "bind_address": "127.0.0.1",
+    "lab_mode": true,
+    "register": true,
+    "max_calls": 2
+  },
+  "timeout": 120.0,
+  "steps": [
+    {
+      "op": "register"
+    },
+    {
+      "op": "wait_state",
+      "state": "incoming"
+    },
+    {
+      "op": "answer"
+    },
+    {
+      "op": "wait_state",
+      "state": "established"
+    },
+    {
+      "op": "wait_media"
+    },
+    {
+      "op": "record_start"
+    },
+    {
+      "op": "wait",
+      "duration": 5.0
+    },
+    {
+      "op": "record_stop"
+    },
+    {
+      "op": "assert",
+      "metric": "record_rms",
+      "minimum": 0.01
+    },
+    {
+      "op": "wait_state",
+      "state": "disconnected"
+    },
+    {
+      "op": "unregister"
+    }
+  ]
+}

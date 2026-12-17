@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<document type="freeswitch/xml">
+  <section name="configuration">
+    <configuration name="modules.conf" description="Lab modules">
+      <modules>
+        <load module="mod_console"/>
+        <load module="mod_commands"/>
+        <load module="mod_dptools"/>
+        <load module="mod_dialplan_xml"/>
+        <load module="mod_sofia"/>
+        <load module="mod_opus"/>
+        <load module="mod_xml_rpc"/>
+      </modules>
+    </configuration>
+    <configuration name="console.conf" description="Console logging">
+      <mappings><map name="all" value="warning,err,crit,alert"/></mappings>
+      <settings><param name="loglevel" value="warning"/></settings>
+    </configuration>
+    <configuration name="switch.conf" description="Lab media range">
+      <settings>
+        <param name="rtp-start-port" value="16384"/>
+        <param name="rtp-end-port" value="16483"/>
+        <param name="max-sessions" value="20"/>
+        <param name="sessions-per-second" value="5"/>
+      </settings>
+    </configuration>
+    <configuration name="sofia.conf" description="Authenticated lab SIP">
+      <global_settings><param name="log-level" value="0"/></global_settings>
+      <profiles>
+        <profile name="lab">
+          <domains><domain name="all" alias="false" parse="true"/></domains>
+          <settings>
+            <param name="sip-ip" value="172.30.50.20"/>
+            <param name="sip-port" value="5060"/>
+            <param name="ext-sip-ip" value="172.30.50.20"/>
+            <param name="rtp-ip" value="172.30.50.20"/>
+            <param name="ext-rtp-ip" value="@LAB_RTP_IP@"/>
+            <!-- The proxy is on the bridge, but the media endpoint is the host browser. -->
+            <param name="local-network-acl" value="loopback.auto"/>
+            <param name="dialplan" value="XML"/>
+            <param name="context" value="lab"/>
+            <param name="auth-calls" value="true"/>
+            <param name="auth-subscriptions" value="true"/>
+            <param name="inbound-reg-force-matching-username" value="true"/>
+            <param name="force-register-domain" value="lab.invalid"/>
+            <param name="force-register-db-domain" value="lab.invalid"/>
+            <param name="challenge-realm" value="lab.invalid"/>
+            <param name="inbound-codec-prefs" value="OPUS,PCMU,PCMA"/>
+            <param name="outbound-codec-prefs" value="OPUS,PCMU,PCMA"/>
+            <param name="inbound-codec-negotiation" value="generous"/>
+            <param name="rtp-timeout-sec" value="60"/>
+            <param name="sip-trace" value="false"/>
+            <param name="log-auth-failures" value="false"/>
+          </settings>
+        </profile>
+      </profiles>
+    </configuration>
+    <configuration name="xml_rpc.conf" description="Private HTTP API">
+      <settings>
+        <param name="http-port" value="8080"/>
+        <param name="auth-realm" value="lab"/>
+        <param name="auth-user" value="lab"/>
+        <param name="auth-pass" value="@FS_API_PASSWORD@"/>
+        <param name="enable-websocket" value="false"/>
+      </settings>
+    </configuration>
+  </section>
+  <section name="directory">
+    <domain name="lab.invalid">
+      <groups><group name="lab"><users>
+        <user id="1000">
+          <params><param name="password" value="@SIP_PASSWORD@"/></params>
+          <variables><variable name="user_context" value="lab"/></variables>
+        </user>
+      </users></group></groups>
+    </domain>
+  </section>
+  <section name="dialplan">
+    <context name="lab">
+      <extension name="echo-test">
+        <condition field="destination_number" expression="^9196$">
+          <action application="answer"/>
+          <action application="echo"/>
+        </condition>
+      </extension>
+    </context>
+  </section>
+</document>

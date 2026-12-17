@@ -159,6 +159,9 @@ texinfo_documents = [
 intersphinx_mapping = {
     'python': ('https://docs.python.org/3', None),
 }
+if os.environ.get('PRIMER_UNIFIED_MANUAL') == '1':
+    intersphinx_mapping = {}
+    myst_heading_anchors = 6
 
 # sphinx.ext.todo
 todo_include_todos = True
@@ -313,9 +316,56 @@ def _inject_pkb_metadata(app, doctree, docname):
     doctree += container
 
 
+def _configure_official_sidebar(app, pagename, templatename, context, doctree):
+    """Sort the official branch and open it through its first section level."""
+    from docutils import nodes
+    from sphinx.environment.adapters.toctree import TocTree
+
+    builder = app.builder
+    official_uri = builder.get_relative_uri(pagename, 'official/index')
+
+    def link_label(entry):
+        label = entry.next_node(nodes.reference).astext().casefold()
+        return tuple(
+            int(part) if index % 2 else part
+            for index, part in enumerate(_re.split(r'(\d+)', label))
+        )
+
+    def open_by_default(entry):
+        entry['classes'].append('official-default-open')
+        if 'current' not in entry['classes']:
+            entry['classes'].append('current')
+
+    def toctree(collapse=True, **options):
+        options.setdefault('includehidden', False)
+        if options.get('maxdepth') == '':
+            options.pop('maxdepth')
+        tree = TocTree(app.env).get_toctree_for(pagename, builder, collapse, **options)
+        if tree is not None:
+            for entry in tree.findall(nodes.list_item):
+                link = entry.next_node(nodes.reference)
+                if link is not None and link.get('refuri') == official_uri:
+                    for submenu in entry.findall(nodes.bullet_list):
+                        submenu.children.sort(key=link_label)
+                    open_by_default(entry)
+                    for submenu in entry.children:
+                        if not isinstance(submenu, nodes.bullet_list):
+                            continue
+                        for section in submenu.children:
+                            if any(isinstance(child, nodes.bullet_list) for child in section.children):
+                                open_by_default(section)
+                    break
+        return builder.render_partial(tree)['fragment']
+
+    context['toctree'] = toctree
+
+
 def setup(app):
     app.connect('doctree-resolved', _translate_titles)
     app.connect('doctree-resolved', _inject_pkb_metadata)
+    if os.environ.get('PRIMER_UNIFIED_MANUAL') == '1':
+        app.connect('html-page-context', _configure_official_sidebar)
+        app.add_js_file('official-sidebar.js')
 
 # -- Custom configuration ----------------------------------------------------
 

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>fs-agent</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">fs-agent</span>
+    <span id="root" class="muted"></span>
+    <span id="jobbadge" class="badge" hidden></span>
+  </header>
+
+  <div id="tokenhelp" class="notice" hidden>
+    Open the URL printed by <code>fs-agent web</code> (it ends with <code>#token=…</code>).
+    The token is only valid while that process runs.
+  </div>
+
+  <main class="layout">
+    <nav class="runs">
+      <div class="pane-title">Runs</div>
+      <ul id="runlist"></ul>
+      <div id="norun" class="empty" hidden>
+        <p>No runs yet.</p>
+        <p class="muted">Start one in a terminal, or ask the <code>fs-auto-code</code> skill:</p>
+        <pre>agent/bin/fs-agent start \
+  --checkout ~/workspace/rtc/freeswitch \
+  --task "Add a unit test for switch_xxx"</pre>
+      </div>
+    </nav>
+
+    <section class="detail">
+      <div id="placeholder" class="empty">Select a run.</div>
+      <div id="run" hidden>
+        <div class="runhead">
+          <div>
+            <span id="outcome" class="pill"></span>
+            <h1 id="task"></h1>
+          </div>
+          <dl class="facts">
+            <dt>Branch</dt><dd id="branch"></dd>
+            <dt>Base</dt><dd id="base"></dd>
+            <dt>Worktree</dt><dd id="worktree"></dd>
+            <dt>Iteration</dt><dd id="iteration"></dd>
+            <dt>Plan</dt><dd id="plan"></dd>
+          </dl>
+          <p id="stale" class="muted" hidden>Passes not checked against the current code.</p>
+        </div>
+
+        <div class="actions">
+          <button id="btn-auto" class="primary" title="fs-agent gate auto (one iteration)">Run gates</button>
+          <button id="btn-diff">Diff</button>
+          <button id="btn-report">Report</button>
+          <button id="btn-commit" title="Only when every required gate passed">Commit…</button>
+          <button id="btn-discard" class="danger">Discard…</button>
+          <button id="btn-cancel" hidden>Cancel job</button>
+        </div>
+        <p id="message" class="message" role="status"></p>
+
+        <table class="gates">
+          <thead><tr><th>Gate</th><th>Required</th><th>Status</th><th>Iter</th><th>Reason</th><th></th></tr></thead>
+          <tbody id="gaterows"></tbody>
+        </table>
+
+        <section class="panel">
+          <div class="pane-title"><span id="viewtitle">Output</span>
+            <button id="btn-output" class="link">job output</button></div>
+          <pre id="viewer" class="viewer"></pre>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="commitdlg">
+    <form id="commitform" method="dialog">
+      <h2>Commit on the run branch</h2>
+      <p class="muted">Local commit only; nothing is pushed. Refused unless every required gate passed for the current code.</p>
+      <label>Subject <input id="subject" maxlength="200" required placeholder="[mod_sofia] Fix …"></label>
+      <label>Body <textarea id="body" rows="5" maxlength="4000" required placeholder="Why and how."></textarea></label>
+      <div class="dlgbuttons">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button id="commitok" value="ok" class="primary">Commit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="discarddlg">
+    <form id="discardform" method="dialog">
+      <h2>Discard run</h2>
+      <p>Removes the worktree and its <code>agent/</code> branch. Your checkout is not touched.</p>
+      <p>Type the run id <code id="discardid"></code> to confirm:</p>
+      <input id="discardinput" autocomplete="off" spellcheck="false">
+      <div class="dlgbuttons">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button id="discardok" value="ok" class="danger">Discard</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

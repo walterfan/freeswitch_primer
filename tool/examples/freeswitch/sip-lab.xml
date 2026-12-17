@@ -1,0 +1,21 @@
+<include>
+  <!-- Install only in an isolated, authenticated lab dialplan context. -->
+  <extension name="sip-lab-echo">
+    <condition field="destination_number" expression="^8900$">
+      <action application="answer"/>
+      <action application="echo"/>
+    </condition>
+  </extension>
+  <extension name="sip-lab-bridge">
+    <condition field="destination_number" expression="^8901$">
+      <action application="set" data="hangup_after_bridge=true"/>
+      <action application="bridge" data="user/1001@${domain_name}"/>
+    </condition>
+  </extension>
+  <extension name="sip-lab-conference">
+    <condition field="destination_number" expression="^8902$">
+      <action application="answer"/>
+      <action application="conference" data="fs-sip-lab@default"/>
+    </condition>
+  </extension>
+</include>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIP Lab · FreeSWITCH Console</title><link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" type="module"></script></head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-icon">S</span><span>SIP Lab<small>FREESWITCH TEST CONSOLE</small></span></a>
+  <div class="sidebar-label">WORKSPACE</div>
+  <button class="nav active" data-view="phone">◉ <span>电话工作台</span></button>
+  <button class="nav" data-view="scenario">☷ <span>自动化场景</span></button>
+  <div class="sidebar-label">ENDPOINTS <span id="endpoint-count">0 / 8</span></div>
+  <div id="sessions" class="sessions"><p class="muted">连接后创建测试端点</p></div>
+  <div class="sidebar-bottom"><span class="dot"></span> Local workspace<small>PJSIP · Python · uv</small></div>
+</aside>
+<main>
+  <header class="topbar"><span>实验室 <span class="slash">/</span> <strong id="page-name">电话工作台</strong></span>
+    <span id="connection" class="badge">未连接控制台</span></header>
+  <div class="content">
+    <section class="intro"><div><div class="eyebrow">BUILD CONFIDENCE IN EVERY CALL</div>
+      <h1>让每一次呼叫，都有据可查<span>.</span></h1>
+      <p>连接测试端点，验证信令与媒体，探索 FreeSWITCH 的更多可能。</p></div>
+      <span class="version">PJSUA2 / SIP</span></section>
+    <section id="auth-panel" class="panel auth-panel">
+      <div><h2>连接本地控制台</h2><p class="muted">从 <code>.local/console.token</code> 复制访问令牌。令牌仅在当前页面内存中使用。</p></div>
+      <form id="auth-form" class="inline"><label class="sr-only" for="token">控制台访问令牌</label>
+        <input id="token" type="password" minlength="32" maxlength="256" autocomplete="off" required placeholder="粘贴控制台访问令牌">
+        <button type="submit">连接控制台 <span>↗</span></button></form>
+    </section>
+    <div class="stats"><article><span>ENDPOINT</span><strong id="selected-label">尚未创建</strong></article>
+      <article><span>REGISTRATION</span><strong id="reg-state">—</strong></article>
+      <article><span>CALL STATE</span><strong id="call-state">idle</strong></article>
+      <article><span>RECEIVED PACKETS</span><strong id="packet-count">0</strong></article></div>
+    <div id="notice" class="notice" role="status" aria-live="polite">准备就绪。连接控制台后，创建第一个测试端点。</div>
+    <div id="phone-view">
+      <div class="work-grid">
+        <section class="panel"><div class="panel-heading"><h2><span class="step">01</span> 连接配置</h2><span class="tag">环境变量注入</span></div>
+          <p class="muted">填写变量名称，实际连接值由服务端环境提供，密码不会返回浏览器。</p>
+          <form id="profile-form">
+            <div class="form-grid"><label>服务器变量<input name="server_host_env" value="FS_SIP_HOST" pattern="[A-Z][A-Z0-9_]{0,79}" required></label>
+              <label>账号变量<input name="username_env" value="FS_SIP_USER" pattern="[A-Z][A-Z0-9_]{0,79}" required></label>
+              <label>密码变量<input name="password_env" value="FS_SIP_PASSWORD" pattern="[A-Z][A-Z0-9_]{0,79}"></label>
+              <label>SIP 域变量 <small>可选</small><input name="sip_domain_env" placeholder="默认与服务器相同" pattern="[A-Z][A-Z0-9_]{0,79}"></label>
+              <label>信令传输<select name="transport"><option value="udp">UDP · 实验网络</option><option value="tcp">TCP · 实验网络</option><option value="tls">TLS · 验证证书</option></select></label>
+              <label>服务器端口<input name="server_port" type="number" value="5060" min="1" max="65535" required></label>
+            </div>
+            <details><summary>高级连接选项</summary><div class="form-grid">
+              <label>绑定 IP<input name="bind_address" value="127.0.0.1" required></label>
+              <label>本地 SIP 端口<input name="bind_port" type="number" value="0" min="0" max="65535" required></label>
+              <label>Codec<select name="codec"><option>PCMU</option><option>PCMA</option></select></label>
+              <label>最大通话<select name="max_calls"><option value="1">1 · 基础测试</option><option value="2">2 · 咨询转接</option></select></label>
+              <label>自动接听延迟 / 秒<input name="answer_delay" type="number" value="0" min="0" max="30" step="0.1"></label>
+              <label>CA 文件 <small>后端路径，可选</small><input name="ca_file" placeholder="实验 CA 证书文件"></label>
+            </div><label class="check"><input name="register" type="checkbox" checked> 注册账号（关闭用于直接 SIP 测试）</label>
+              <label class="check"><input name="auto_answer" type="checkbox"> 自动接听呼入</label></details>
+            <label class="check lab"><input name="lab_mode" type="checkbox" required> 我正在隔离实验环境中测试（RTP 未加密）</label>
+            <div class="actions"><button id="create-endpoint" type="submit" disabled>＋ 创建端点</button>
+              <button id="stop-endpoint" class="secondary" type="button" disabled>断开端点</button></div>
+          </form>
+        </section>
+        <section class="panel phone-panel"><div class="panel-heading"><h2><span class="step">02</span> 呼叫控制</h2>
+          <select id="slot" aria-label="通话线路"><option value="primary">主线路</option><option value="consult">咨询线路</option></select></div>
+          <div class="call-display"><div class="call-glyph">◉</div><strong id="display-state">等待测试端点</strong><span id="display-detail">HEADLESS AUDIO · WAV / RTP</span></div>
+          <form id="dial-form"><label>目标 SIP URI 变量<input id="target-env" value="FS_SIP_TARGET" pattern="[A-Z][A-Z0-9_]{0,79}" required></label>
+            <div class="actions"><button type="submit" class="wide" data-control>↗ 拨号</button><button id="answer" type="button" class="secondary" data-control>接听</button><button id="hangup" type="button" class="danger" data-control>挂断</button></div></form>
+          <div class="keypad" id="keypad" role="group" aria-label="DTMF 拨号盘"></div>
+          <div class="inline small-row"><label>DTMF 方式<select id="dtmf-mode"><option value="rtp">RTP telephone-event</option><option value="info">SIP INFO</option></select></label>
+            <button id="hold" class="secondary" data-control>保持</button><button id="resume" class="secondary" data-control>恢复</button></div>
+        </section>
+      </div>
+      <section class="panel advanced"><div class="panel-heading"><h2><span class="step">03</span> 高级测试</h2><span class="tag">TRANSFER · BRIDGE · CONFERENCE</span></div>
+        <div class="advanced-grid"><article><h3>转接</h3><p class="muted">盲转使用 REFER；咨询转需先保持主线路，再接通咨询线路。</p>
+          <label>转接目标变量<input id="transfer-target" value="FS_SIP_TRANSFER_TARGET" pattern="[A-Z][A-Z0-9_]{0,79}"></label>
+          <div class="actions"><button id="transfer" class="secondary" data-control>盲转</button><button id="attended-transfer" class="secondary" data-control>完成咨询转</button></div></article>
+        <article><h3>桥接与会议</h3><p class="muted">拨打已配置的 FreeSWITCH 路由。多端点加入同一会议后验证媒体。</p>
+          <label>路由目标变量<input id="route-target" value="FS_SIP_CONFERENCE_TARGET" pattern="[A-Z][A-Z0-9_]{0,79}"></label>
+          <div class="actions"><button id="join-route" class="secondary" data-control>拨打路由 / 加入会议</button></div></article>
+        <article><h3>测试媒体</h3><p class="muted">播放合成音与接收录音。需先运行 tone 命令生成文件。</p>
+          <label>媒体根目录内的 WAV<input id="wav-file" value="tone.wav" pattern="[A-Za-z0-9_-]{1,80}\.wav"></label>
+          <div class="actions"><button id="play" class="secondary" data-control>▷ 播放</button><button id="record-start" class="secondary" data-control>● 录音</button><button id="record-stop" class="secondary" data-control>停止录音</button></div></article></div>
+      </section>
+    </div>
+    <section id="scenario-view" class="panel hidden"><div class="panel-heading"><h2>自动化场景</h2><span class="tag">VERSIONED JSON</span></div>
+      <p class="muted">使用与 CLI 相同的执行器。可以检查 JSON、运行场景，或同时运行多个端点测试桥接与会议。</p>
+      <div class="inline"><label>场景模板<select id="preset"><option value="basic">基础通话</option><option value="hold">保持与恢复</option><option value="transfer">盲转</option><option value="attended">咨询转</option><option value="conference">会议接收端</option></select></label><button id="load-preset" class="secondary">载入模板</button></div>
+      <label for="scenario-json">场景 JSON</label><textarea id="scenario-json" spellcheck="false" rows="22"></textarea>
+      <div class="actions"><button id="check-scenario" class="secondary">检查场景</button><button id="run-scenario">运行场景 ↗</button></div>
+    </section>
+    <section class="panel log-panel"><div class="panel-heading"><h2>事件时间线 <span class="tag" id="log-count">0 EVENTS</span></h2>
+      <div class="inline"><select id="log-filter" aria-label="日志过滤"><option value="all">所有事件</option><option value="call">通话</option><option value="media">媒体</option><option value="transfer">转接</option><option value="error">错误</option><option value="step">断言 / 步骤</option></select>
+        <button id="download-report" class="secondary compact">↓ 导出报告</button><button id="clear-log" class="secondary compact">清空视图</button></div></div>
+      <div class="log-head"><span>TIME</span><span>TYPE</span><span>DETAIL</span></div>
+      <div id="logs" class="logs" role="log" aria-label="脱敏事件日志"><div class="empty-log">暂无事件。创建端点后，实时状态将在这里显示。</div></div>
+      <footer>日志包含状态与指标，已排除凭据、号码、地址和原始 SIP/SDP。录音单独保存在私有运行目录。</footer>
+    </section>
+    <footer class="page-footer">FreeSWITCH SIP Lab <span>信令接通 ≠ 媒体验证通过 · 仅用于授权的隔离实验</span></footer>
+  </div>
+</main></body></html>

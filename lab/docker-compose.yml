@@ -1,0 +1,87 @@
+name: freeswitch-sip-lab
+
+services:
+  web-phone:
+    build: ./web-phone
+    restart: unless-stopped
+    networks: [sip-lab]
+    # Served through OpenResty; no separate host port is needed.
+
+  opensips:
+    image: opensips/opensips:3.6
+    platform: linux/amd64
+    command: ["-f", "/etc/opensips/opensips.cfg"]
+    volumes:
+      - ./opensips/opensips.cfg:/etc/opensips/opensips.cfg:ro
+    ports:
+      - "127.0.0.1:5060:5060/udp"
+      - "127.0.0.1:5060:5060/tcp"
+    depends_on:
+      freeswitch:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      sip-lab:
+        ipv4_address: 172.30.50.10
+
+  freeswitch:
+    image: ${FREESWITCH_IMAGE:-ghcr.io/patrickbaus/freeswitch-docker:1.10.12-5}
+    platform: linux/amd64
+    entrypoint: ["/bin/sh", "/lab/start.sh"]
+    environment:
+      SIP_PASSWORD: ${SIP_PASSWORD:?Set SIP_PASSWORD in lab/.env}
+      FS_API_PASSWORD: ${FS_API_PASSWORD:?Set FS_API_PASSWORD in lab/.env}
+      LAB_RTP_IP: ${LAB_RTP_IP:?Set LAB_RTP_IP to the Docker host IPv4 address}
+    volumes:
+      - ./freeswitch:/lab:ro
+    ports:
+      - "${LAB_RTP_IP}:16384-16483:16384-16483/udp"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          wget -q -O - --header "Authorization: Basic $$(printf 'lab:%s' "$$FS_API_PASSWORD" | base64 | tr -d '\n')"
+          http://127.0.0.1:8080/api/status | grep -q '^UP'
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    stop_grace_period: 30s
+    restart: unless-stopped
+    networks:
+      sip-lab:
+        ipv4_address: 172.30.50.20
+
+  openresty:
+    image: openresty/openresty:1.29.2.4-1-alpine
+    environment:
+      API_TOKEN: ${API_TOKEN:?Set API_TOKEN in lab/.env}
+      FS_API_PASSWORD: ${FS_API_PASSWORD:?Set FS_API_PASSWORD in lab/.env}
+    volumes:
+      - ./openresty/nginx.conf:/usr/local/openresty/nginx/conf/nginx.conf:ro
+      - ./certs:/etc/lab-certs:ro
+    ports:
+      - "127.0.0.1:8443:8443"
+    depends_on:
+      freeswitch:
+        condition: service_healthy
+      opensips:
+        condition: service_started
+      web-phone:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      sip-lab:
+        ipv4_address: 172.30.50.30
+
+networks:
+  sip-lab:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.50.0/24

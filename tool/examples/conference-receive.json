@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "schema_version": 1,
+    "server_host_env": "FS_SIP_HOST",
+    "username_env": "FS_SIP_USER_B",
+    "password_env": "FS_SIP_PASSWORD_B",
+    "transport": "udp",
+    "server_port": 5060,
+    "bind_address": "127.0.0.1",
+    "lab_mode": true,
+    "register": true,
+    "max_calls": 2
+  },
+  "timeout": 120.0,
+  "steps": [
+    {
+      "op": "register"
+    },
+    {
+      "op": "dial",
+      "target_env": "FS_SIP_CONFERENCE_TARGET"
+    },
+    {
+      "op": "wait_state",
+      "state": "established"
+    },
+    {
+      "op": "wait_media"
+    },
+    {
+      "op": "record_start"
+    },
+    {
+      "op": "wait",
+      "duration": 10.0
+    },
+    {
+      "op": "record_stop"
+    },
+    {
+      "op": "assert",
+      "metric": "rx_packets",
+      "minimum": 20.0
+    },
+    {
+      "op": "assert",
+      "metric": "record_rms",
+      "minimum": 0.01
+    },
+    {
+      "op": "hangup"
+    },
+    {
+      "op": "unregister"
+    }
+  ]
+}

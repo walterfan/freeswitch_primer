@@ -1,0 +1,42 @@
+[project]
+name = "freeswitch-sip-test"
+version = "0.1.0"
+description = "PJSUA2 SIP phone, regression runner and local Web Console for FreeSWITCH"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "pydantic>=2.10,<3",
+    "rich>=13.9,<15",
+]
+
+[project.scripts]
+fs-sip-test = "fs_sip_test.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fs_sip_test"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+    "httpx>=0.28,<1",
+    "ruff>=0.11,<1",
+    "playwright>=1.64.1",
+]
+native-build = ["setuptools>=75", "wheel>=0.45", "swig>=4.3,<5"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["native: requires a locally built PJSUA2", "integration: opt-in external FreeSWITCH"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+

@@ -21,14 +21,17 @@ cd freeswitch_primer
 2. Build the documentation and tutorial
 
    ```bash
+   git submodule update --init -- docs
    make deps
    make build-manual
    make build-tutorial
    ```
 
-   Sphinx HTML is written to `man/_build/html/`. For the tutorial, see
-   [`tutorial/README.md`](tutorial/README.md) for CMake, site, module, and
-   content-validation commands.
+   Run `make start-manual` and open <http://127.0.0.1:7008/>. Each language has
+   one search index covering the official Users Manual and the
+   developer knowledge base. Official chapters use the English original in
+   both editions. The generated site is in `man/_build/unified/{en,zh}/`.
+   For the tutorial, see [`tutorial/README.md`](tutorial/README.md).
 
 3. Run FreeSWITCH
 
@@ -67,13 +70,19 @@ cd freeswitch_primer
 ## Repository Layout
 
 ```text
-man/       Sphinx Project Knowledge Base
+docs/      SignalWire FreeSWITCH Users Manual source (Git submodule)
+man/       Developer knowledge base, Chinese translations, and unified Sphinx build
 tutorial/  Chinese 30-day tutorial, labs, module, and local teaching site
 snippet/   Small C/CMake examples for FreeSWITCH runtime concepts
 doc/       Focused notes and repository guidance
 ```
 
 ## Materials and Tools
+
+* [SIP Lab CLI and Web Console](tool/README.md) — uv-managed Python/PJSUA2 test
+  phone with registration, calls, DTMF, audio assertions, transfers, bridge and
+  conference scenarios. Run `make sip-tools`, `make sip-native`, then
+  `make sip-console` to open the local console on port 7010.
 
 * [FreeSWITCH source](https://github.com/signalwire/freeswitch)
 * [FreeSWITCH Users Manual](https://developer.signalwire.com/freeswitch/)

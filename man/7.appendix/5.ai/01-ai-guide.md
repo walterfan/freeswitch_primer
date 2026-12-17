@@ -138,6 +138,20 @@ Before proposing a change:
 4. Read the code references cited by the PKB.
 5. Use [Runbook](../../5.operations/01-runbook.md) and [Observability](../../5.operations/02-observability.md) for failure analysis.
 
+### Implementing a change in the upstream tree automatically
+
+The FreeSWITCH Primer repository ships an auto coding workflow for the upstream
+checkout: the `fs-auto-code` skill drives the reading order on this page, and the
+`fs-agent` CLI (`agent/README.md` in the Primer repository) runs each task in its
+own git worktree and local `agent/*` branch. A task counts as done only when the
+deterministic gates pass (diff hygiene, build, related unit tests, optional SIP
+Lab scenarios against an isolated lab install); nothing is pushed.
+
+1. Start a run and read Round 1 and Round 2 material for the touched area.
+2. Record the plan, expected files, acceptance criteria and the sources read.
+3. Loop edit → `fs-agent gate auto` until all required gates pass or the budget stops it.
+4. Commit locally with an upstream-style subject and review the generated report.
+
 ### Implementing a new feature
 
 1. Read [Project Overview](../../0.getting-started/01-overview.md) for scope.
